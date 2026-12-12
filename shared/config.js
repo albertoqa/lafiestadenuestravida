@@ -33,6 +33,6 @@ window.BODA = {
   // URL de la aplicación web de Google Apps Script que guarda las respuestas en la hoja
   // (instrucciones en ../rsvp-google-sheets.gs, fuera de la carpeta publicada).
   // Mientras esté vacía, el formulario no da nada por enviado y muestra rsvpSinEnvio.
-  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyM_Mfy6pmC_rwbriKVBVHt1VU9khJamdwQT2NP8IuLamr_Q0J-OD5nP1h6P1RJX_DbSQ/exec",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxSX1rxJRtfQgiEfnvIi2I1lDZwCGEk7BJ5Kr2LpMHFBWPRuuYOcHk0lRsO4GzVqvmOOA/exec",
   rsvpSinEnvio: "Todavía no podemos recibir confirmaciones por aquí. Escríbenos directamente para decirnos si vienes.",
 };
