@@ -1,0 +1,21 @@
+/* Comportamiento común: dibujo de iconos del programa, accesibilidad y movimiento reducido. */
+.tl-icon svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tl-icon svg :is(path, circle, ellipse) {
+  fill: none; stroke: var(--icon-ink, currentColor); stroke-width: var(--icon-stroke, 2.2);
+  stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.9s cubic-bezier(.45, .05, .2, 1);
+}
+.tl-icon svg .acc { fill: var(--icon-acc, transparent); fill-opacity: 0; transition: stroke-dashoffset 1.9s cubic-bezier(.45, .05, .2, 1), fill-opacity 1s ease 1.3s; }
+.tl-link { display: block; overflow: visible; }
+.tl-link path { fill: none; stroke: var(--link-ink, currentColor); stroke-width: var(--link-stroke, 1.8); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.45, .05, .2, 1) .9s; }
+.tl-item.is-in .tl-icon svg :is(path, circle, ellipse), .tl-item.is-in .tl-link path { stroke-dashoffset: 0; }
+.tl-item.is-in .tl-icon svg .acc { fill-opacity: 1; }
+.tl-body { transition: opacity 1.2s ease .5s, transform 1.2s cubic-bezier(.2, .7, .2, 1) .5s; }
+.tl-item:not(.is-in) .tl-body { opacity: 0; transform: translateY(14px); }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}

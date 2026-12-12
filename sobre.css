@@ -1,0 +1,48 @@
+/* Sobre a pantalla completa hecho con una fotografía real (papel y lacre).
+   Foto original: Unsplash, licencia libre (unsplash.com/photos/Fcd6LJ4HDNk), teñida en verde salvia. */
+html { scrollbar-gutter: stable; }
+html.is-locked, html.is-locked body { overflow: hidden; height: 100%; }
+
+.sobre { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #97AA87; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sobre[hidden] { display: none; }
+
+/* La foto cubre la pantalla; en vertical se estira a lo alto (el papel no lo acusa) y el lacre va aparte, sin deformar */
+.s-env {
+  --photo: url(assets/img/sobre-papel.jpg);
+  --sw: clamp(200px, 21.5vw, 340px);   /* ancho de la caja del lacre */
+  position: absolute; left: 50%; top: calc(54.5vh + var(--sw) * .2 - 100.3vh);
+  width: 105vw; height: 155vh;
+  transform: translateX(-49.5%);
+  perspective: 2600px; perspective-origin: 50% 0%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .s-env { --sw: 55vw; width: 210vw; height: 168vh; top: calc(56vh + var(--sw) * .2 - 108.7vh); }
+}
+.s-env > * { position: absolute; inset: 0; }
+.s-body, .s-flap-img, .s-flap-in i { background: var(--photo) 0 0 / 100% 100% no-repeat; }
+
+/* Interior, visible al levantar la solapa */
+.s-inside { clip-path: polygon(0 0, 100% 0, 100% 10.24%, 50.04% 64.71%, 0 10.91%); background: linear-gradient(to bottom, rgba(28, 36, 22, .78), rgba(28, 36, 22, .5) 60%, rgba(28, 36, 22, .62)); }
+
+/* Solapa */
+.s-flap { transform-origin: 50% 0; transform-style: preserve-3d; will-change: transform; }
+.s-flap-out, .s-flap-in { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.s-flap-out.is-up { filter: drop-shadow(0 10px 14px rgba(20, 28, 14, .35)) drop-shadow(0 30px 50px rgba(20, 28, 14, .25)); }
+.s-flap-img { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% 10.24%, 50.04% 64.71%, 0 10.91%); }
+.s-shade { position: absolute; inset: 0; background: #1A2216; opacity: 0; clip-path: polygon(0 0, 100% 0, 100% 10.24%, 50.04% 64.71%, 0 10.91%); }
+.s-flap-in { transform: rotateX(180deg); clip-path: polygon(0 100%, 100% 100%, 100% 89.76%, 50.04% 35.29%, 0 89.09%); }
+.s-flap-in i { position: absolute; inset: 0; transform: scaleY(-1); filter: brightness(.86); }
+
+/* Lacre: recorte de la misma foto */
+.s-seal {
+  position: absolute; left: 50.04%; top: calc(64.71% - var(--sw) * .2); width: var(--sw); aspect-ratio: 1; translate: -50% -50%;
+  border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%;
+}
+.s-seal img { display: block; width: 100%; height: 100%; filter: drop-shadow(0 2px 2px rgba(25, 20, 10, .45)) drop-shadow(0 10px 16px rgba(25, 30, 15, .3)); }
+.s-seal:focus-visible { outline: 2px solid #F3ECCB; outline-offset: -8%; }
+
+/* Nombre escrito a mano sobre el papel */
+.s-text { inset: auto 0 auto 0; top: calc(64.71% + var(--sw) * .26); text-align: center; pointer-events: none; }
+.s-name { margin: 0; font: 400 clamp(3rem, 12vw, 4.6rem)/1.1 "Ms Madi", cursive; color: #2C4A2A; -webkit-text-stroke: .6px #2C4A2A; mix-blend-mode: multiply; }
+.s-count { margin: .2rem 0 0; font: italic 500 clamp(1.3rem, 4.8vw, 1.6rem)/1.4 "EB Garamond", Georgia, serif; color: #2C4A2A; mix-blend-mode: multiply; }
+.s-hint { margin: 1rem 0 0; font: 500 clamp(1.1rem, 4vw, 1.25rem)/1.4 "EB Garamond", Georgia, serif; letter-spacing: .03em; color: #2C4A2A; opacity: .85; }

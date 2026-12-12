@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{pareja} se casan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ms+Madi&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/sobre-papel.jpg">
+<link rel="preload" as="image" href="assets/img/sobre-lacre.webp">
+<link rel="stylesheet" href="sobre.css">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  :root {
+    --sage: #8B9F7B;
+    --sage-deep: #56684B;
+    --sage-soft: #A9B79A;   /* el salvia al 70 % sobre marfil */
+    --night: #2F3A2B;
+    --butter: #F7E7A7;
+    --ivory: #F8F5EB;
+    --hand: "Ms Madi", cursive;
+    --serif: "EB Garamond", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--night); font: 400 1.25rem/1.6 var(--serif); font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 1.5px solid var(--sage-deep); outline-offset: 4px; }
+  h2 { font: 400 clamp(3.8rem, 12vw, 6rem)/1.05 var(--hand); margin: 0; color: var(--sage-deep); }
+
+  /* ---------- Portada a sangre ---------- */
+  .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; color: var(--ivory); }
+  .hero-art { position: absolute; inset: -5%; width: 110%; height: 110%; max-width: none; object-fit: cover; object-position: 38% 40%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(34,40,30,.62) 0%, rgba(34,40,30,.25) 38%, rgba(34,40,30,0) 55%, rgba(34,40,30,.35) 100%); pointer-events: none; }
+  .hero-text { position: relative; z-index: 1; text-align: center; padding: 13svh 1.5rem 0; }
+  .hero-kicker { margin: 0; font: italic 400 1.35rem/1 var(--serif); color: var(--butter); }
+  .hero-names { margin: .1em 0 0; font: 400 clamp(4.6rem, 20vw, 10rem)/.95 var(--hand); text-shadow: 0 2px 24px rgba(20,25,15,.35); }
+  .hero-names span { display: block; }
+  .hero-names .y { font-size: .5em; line-height: 1; margin-top: -.42em; color: var(--butter); transform: translateX(.55em); }   /* bajo la m de Carmen */
+  .hero-date { margin: .7rem 0 0; font: 400 clamp(1.25rem, 4.2vw, 1.6rem)/1.3 var(--serif); letter-spacing: .03em; }
+  @media (min-width: 960px) {
+    .hero-art { object-position: 50% 32%; }
+    .hero::after { background: linear-gradient(90deg, rgba(34,40,30,.66) 0%, rgba(34,40,30,.25) 45%, rgba(34,40,30,0) 65%); }
+    .hero-names .y { transform: none; padding-left: 2.98em; }
+    .hero-text { position: absolute; inset: 0 auto 0 0; width: 50%; display: grid; align-content: start; text-align: left; padding: 11svh 0 0 7vw; }
+  }
+
+  /* ---------- Cuenta atrás superpuesta ---------- */
+  .when { position: relative; z-index: 2; margin: -9svh 0 0; padding: 0 1.25rem; background: linear-gradient(to bottom, transparent 9svh, var(--butter) 9svh); }
+  .when-card { max-width: 900px; margin: 0 auto; background: var(--sage-soft); border-radius: 4px; padding: clamp(2rem, 6vw, 3.25rem) clamp(1.25rem, 5vw, 3rem); text-align: center; box-shadow: 0 40px 70px -45px rgba(34,40,30,.7); }
+  .when-card p { margin: 0; font: italic 400 1.2rem/1 var(--serif); color: var(--night); }
+  .countdown { display: flex; justify-content: center; gap: clamp(.5rem, 3vw, 2rem); margin: 1.1rem 0 0; }
+  .countdown strong { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .countdown span[data-cd-label], .countdown div > span:last-child { font: italic 400 clamp(.85rem, 3.6vw, 1.05rem)/1 var(--serif); color: var(--night); }
+  /* Reloj de solapas */
+  .flip { position: relative; display: block; width: max-content; margin: 0 auto .6rem; height: 1.36em; font: 500 clamp(2rem, 8.5vw, 4rem)/1.36 var(--serif); font-variant-numeric: lining-nums tabular-nums; color: var(--ivory); perspective: 320px; border-radius: 7px; box-shadow: 0 10px 16px -8px rgba(34,40,30,.55); }
+  .flip > i { display: block; visibility: hidden; padding: 0 .26em; font-style: normal; }
+  .flip b { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; font-weight: 500; text-align: center; background: var(--night); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .flip b span { display: block; height: 1.36em; }
+  .flip .f-top, .flip .f-leaf-top { top: 0; border-radius: 7px 7px 0 0; background: linear-gradient(#3B4836, var(--night)); }
+  .flip .f-bot, .flip .f-leaf-bot { bottom: 0; border-radius: 0 0 7px 7px; }
+  .flip .f-bot span, .flip .f-leaf-bot span { margin-top: -.68em; }
+  .flip .f-leaf-top { transform-origin: 50% 100%; }
+  .flip .f-leaf-bot { transform-origin: 50% 0; transform: rotateX(90deg); }
+  .flip::after { content: ""; position: absolute; left: 0; right: 0; top: calc(50% - .5px); height: 1px; background: rgba(0,0,0,.45); z-index: 3; }
+  .flip.go .f-leaf-top { animation: flipTop .28s ease-in forwards; }
+  .flip.go .f-leaf-bot { animation: flipBot .28s .28s ease-out forwards; }
+  @keyframes flipTop { to { transform: rotateX(-90deg); filter: brightness(.6); } }
+  @keyframes flipBot { from { transform: rotateX(90deg); filter: brightness(1.25); } to { transform: rotateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .flip.go .f-leaf-top, .flip.go .f-leaf-bot { animation: none; } }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: .2rem 1.6rem; border-radius: 999px; font: 500 1.1rem/1 var(--serif); text-decoration: none; cursor: pointer; color: var(--ivory); background: var(--night); border: 1px solid var(--night); transition: background .3s, color .3s; }
+  .btn.small { min-height: 40px; padding: .1rem 1.15rem; font-size: .95rem; }
+  .btn:hover { background: var(--sage-deep); border-color: var(--sage-deep); }
+  .btn.ghost { background: transparent; color: var(--night); border-color: rgba(47,58,43,.4); }
+  .btn.ghost:hover { border-color: var(--night); background: rgba(255,255,255,.35); }
+
+  section { padding: clamp(5rem, 12vw, 9rem) 1.5rem; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .center { text-align: center; }
+
+  /* ---------- Lugar: texto directamente sobre la banda salvia (el papel del sobre) ---------- */
+  .place { background: var(--butter); padding-top: clamp(3.5rem, 9vw, 6rem); text-align: center; color: var(--night); }
+  .place p { margin: 0; font-size: clamp(1.15rem, 4.4vw, 1.3rem); }
+  .place .place-kicker { font: italic 400 1.25rem/1 var(--serif); color: var(--sage-deep); }
+  .place h2 { font-size: clamp(3.6rem, 13vw, 6rem); line-height: 1; margin: .12em 0 .28em; color: var(--sage-deep); }
+  .place .place-when { margin: 1.3rem auto 0; padding-top: 1.3rem; max-width: 22rem; border-top: 1px solid rgba(86,104,75,.4); font-weight: 500; }
+  .place .actions { margin-top: 2rem; }
+
+  /* ---------- El día, contado de mediodía a madrugada: el fondo anochece y un hilo lo recorre ---------- */
+  .day { background: linear-gradient(180deg, var(--ivory) 0, var(--ivory) 12%, #F7E7A7 38%, #F1C596 58%, #56684B 80%, var(--night) 100%); padding-bottom: clamp(6rem, 14vw, 10rem); overflow: hidden; }
+  .program { list-style: none; position: relative; max-width: 860px; margin: clamp(4rem, 10vw, 6rem) auto 0; padding: 0; --icon-acc: var(--butter); --icon-stroke: 2.1; }
+  .tl-item { position: relative; z-index: 1; width: min(76%, 340px); margin: 0 auto clamp(6rem, 18vw, 9rem) 0; text-align: center; color: var(--night); --icon-ink: var(--night); }
+  .tl-item:nth-child(even) { margin-left: auto; margin-right: 0; }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item:nth-child(n+4) { color: var(--ivory); --icon-ink: var(--ivory); }
+  .tl-icon { width: 132px; margin: 0 auto; }
+  .tl-body { display: flex; flex-direction: column; align-items: center; }
+  .tl-time { order: -1; font: 500 1.15rem/1 var(--serif); color: var(--sage-deep); margin-top: .4rem; }
+  .tl-item:nth-child(n+4) .tl-time { color: var(--butter); }
+  .tl-title { margin: .15rem 0 0; font: 400 clamp(2.8rem, 10vw, 3.6rem)/1 var(--hand); }
+  .tl-text { margin: .5rem 0 0; font-size: 1.15rem; line-height: 1.5; max-width: 26ch; }
+  .tl-link { display: none; }
+  @media (min-width: 760px) { .tl-item { margin-left: 8%; } .tl-item:nth-child(even) { margin-right: 8%; } }
+  /* Cada parada espera a que llegue el hilo */
+  .program .tl-item:not(.arrived) .tl-icon svg :is(path, circle, ellipse) { stroke-dashoffset: 1; }
+  .program .tl-item:not(.arrived) .tl-icon svg .acc { fill-opacity: 0; }
+  .program .tl-item:not(.arrived) .tl-body { opacity: 0; transform: translateY(14px); }
+  .flow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .flow path { fill: none; stroke-linecap: round; }
+  .flow .track { stroke: url(#flowInk); stroke-width: 1.5; stroke-dasharray: 1 9; opacity: .45; }
+  .flow .ink { stroke: url(#flowInk); stroke-width: 2.2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .flow-dot { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--butter); border: 1.5px solid rgba(86,104,75,.7); box-shadow: 0 0 0 6px rgba(247,231,167,.35), 0 0 26px 10px rgba(247,231,167,.55); opacity: 0; transition: opacity .4s; pointer-events: none; z-index: 2; will-change: transform; }
+
+  /* ---------- Confirmación ---------- */
+  .rsvp-section { padding: 0; display: grid; background: var(--sage); }
+  .rsvp-art { min-height: 38svh; margin: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 4rem) 0; background: url(assets/img/novios-brindis-botella.png) center / contain no-repeat; }
+  .rsvp-thanks { max-width: 560px; margin: 2.5rem auto 0; text-align: center; font: 400 clamp(2.2rem, 8.5vw, 3rem)/1.2 "Pinyon Script", cursive; color: var(--ivory); }
+  .rsvp-wrap { padding: clamp(3rem, 8vw, 6rem) 1.5rem; }
+  .rsvp-card { max-width: 560px; margin: 0 auto; background: var(--ivory); padding: clamp(2rem, 6vw, 3.25rem); border-radius: 4px; }
+  .rsvp-card > h2, .rsvp-card > p { text-align: center; }
+  .rsvp-card > p { margin: 0 0 2rem; font-style: italic; }
+  @media (min-width: 960px) { .rsvp-section { grid-template-columns: 1fr 1fr; overflow: hidden; } .rsvp-art { min-height: 100%; margin: 0 0 0 4vw; } }
+  .rsvp { display: grid; gap: 1.4rem; }
+  .rsvp[hidden], [data-if-si][hidden] { display: none; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .field { display: grid; gap: .25rem; }
+  .field-label, legend { font: italic 400 1.1rem/1.3 var(--serif); color: var(--sage-deep); padding: 0; margin-bottom: .35rem; }
+  input:not([type=radio]):not([type=checkbox]), textarea { width: 100%; font: 400 1.2rem/1.4 var(--serif); color: var(--night); background: #fff; border: 1px solid #DAD5C6; border-radius: 4px; padding: .75rem .9rem; }
+  textarea { resize: vertical; margin-top: .7rem; }
+  input:focus, textarea:focus { outline: none; border-color: var(--sage-deep); box-shadow: 0 0 0 3px rgba(139,159,123,.25); }
+  .names { display: grid; gap: 1.1rem; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .choice legend { grid-column: 1 / -1; }
+  .choice label, .chips label { position: relative; cursor: pointer; }
+  .choice input, .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .choice span { display: grid; place-items: center; min-height: 54px; border: 1px solid #DAD5C6; background: #fff; border-radius: 999px; font-size: 1.15rem; transition: background .3s, color .3s; }
+  .choice input:checked + span { background: var(--night); color: var(--ivory); border-color: var(--night); }
+  .choice input:focus-visible + span, .chips input:focus-visible + span { outline: 1.5px solid var(--sage-deep); outline-offset: 3px; }
+  .stepper { display: flex; align-items: center; gap: .4rem; }
+  .stepper button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #DAD5C6; background: #fff; font: 400 1.5rem/1 var(--serif); color: var(--night); cursor: pointer; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper input { width: 3.5rem !important; text-align: center; border: 0 !important; background: transparent !important; font-size: 1.8rem !important; -moz-appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .chips span { display: block; padding: .45rem 1rem; border-radius: 999px; border: 1px solid #DAD5C6; background: #fff; font-size: 1.05rem; transition: background .3s; }
+  .chips input:checked + span { background: var(--butter); border-color: #D8C37E; }
+  .rsvp .btn { min-height: 58px; margin-top: .5rem; }
+  .rsvp-error { color: #8a3b2a; margin: 0; }
+  .rsvp-done { text-align: center; }
+  .rsvp-done p { font: 400 3rem/1.15 var(--hand); margin: 1rem 0 1.75rem; }
+  footer { text-align: center; padding: 3.5rem 1.5rem; background: var(--night); color: var(--butter); }
+  footer p { margin: 0; font: 400 3rem/1 var(--hand); }
+  footer .btn { margin-top: 1.5rem; background: transparent; color: var(--butter); border-color: rgba(247,231,167,.55); }
+  footer .btn:hover { background: var(--butter); color: var(--night); border-color: var(--butter); }
+</style>
+</head>
+<body>
+
+<div class="sobre" data-sobre></div>
+
+<main>
+  <header class="hero">
+    <img class="hero-art" src="assets/img/palacio-acuarela.jpg" alt="Acuarela del Palacio de la Riega al atardecer, con invitados bajo guirnaldas de luces">
+    <div class="hero-text">
+      <p class="hero-kicker">Nos casamos</p>
+      <h1 class="hero-names"><span data-b="p1"></span> <span class="y">y</span> <span data-b="p2"></span></h1>
+      <p class="hero-date"><span data-b="fechaLarga"></span></p>
+    </div>
+  </header>
+
+  <div class="when" id="cuando">
+    <div class="when-card">
+      <p>Cuenta atrás</p>
+      <div class="countdown" role="timer" aria-live="off">
+        <div><strong data-cd="d">0</strong><span data-cd-label="día|días" data-cd-unit="d">días</span></div>
+        <div><strong data-cd="h">00</strong><span>horas</span></div>
+        <div><strong data-cd="m">00</strong><span>minutos</span></div>
+        <div><strong data-cd="s">00</strong><span>segundos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="place" id="donde">
+    <p class="place-kicker">Nos vemos en</p>
+    <h2 data-b="lugar"></h2>
+    <p><span data-b="direccion"></span><br><span data-b="ciudad"></span></p>
+    <p class="place-when"><span data-b="fechaLarga"></span><br>A las <span data-b="hora"></span> h</p>
+    <div class="actions"><a class="btn" data-route>Cómo llegar</a></div>
+  </section>
+
+  <section class="day center" id="programa">
+    <div class="wrap">
+      <h2>Así será el día</h2>
+      <ol class="program" data-programa></ol>
+    </div>
+  </section>
+
+  <section class="rsvp-section" id="confirmar">
+    <div class="rsvp-art" role="img" aria-label="Dibujo de los novios brindando sentados sobre una botella de vino"></div>
+    <div class="rsvp-wrap">
+      <div class="rsvp-card">
+        <h2>¿Vienes?</h2>
+        <p>Confírmanos antes del <span data-b="limite"></span>.</p>
+        <form class="rsvp" data-rsvp>
+          <fieldset class="choice">
+            <legend>Tu respuesta</legend>
+            <label><input type="radio" name="asistencia" value="si" checked><span>Sí, allí estaré</span></label>
+            <label><input type="radio" name="asistencia" value="no"><span>No podré ir</span></label>
+          </fieldset>
+          <div class="field" data-if-si>
+            <span class="field-label" id="lbl-n">¿Cuántos venís?</span>
+            <div class="stepper">
+              <button type="button" data-step="-1" aria-label="Una persona menos">−</button>
+              <input name="personas" type="number" inputmode="numeric" min="1" value="2" aria-labelledby="lbl-n">
+              <button type="button" data-step="1" aria-label="Una persona más">+</button>
+            </div>
+          </div>
+          <div class="names" data-names data-first="Nombre y apellidos" data-other="Nombre y apellidos de la persona {n}"></div>
+          <fieldset class="field" data-if-si>
+            <legend>Alergias o preferencias alimentarias</legend>
+            <div class="chips">
+              <label><input type="checkbox" name="dieta" value="Vegetariana"><span>Vegetariana</span></label>
+              <label><input type="checkbox" name="dieta" value="Vegana"><span>Vegana</span></label>
+              <label><input type="checkbox" name="dieta" value="Sin gluten"><span>Sin gluten</span></label>
+              <label><input type="checkbox" name="dieta" value="Sin lactosa"><span>Sin lactosa</span></label>
+            </div>
+            <textarea name="alergias" rows="3" aria-label="Alergias o intolerancias" placeholder="Alergias o intolerancias, y de quién son"></textarea>
+          </fieldset>
+          <p class="rsvp-error" data-rsvp-error role="alert" hidden>No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo.</p>
+          <button class="btn" type="submit">Confirmar asistencia</button>
+        </form>
+        <div class="rsvp-done" data-rsvp-done role="status" hidden>
+          <p data-rsvp-msg></p>
+          <button class="btn ghost" type="button" data-rsvp-edit>Cambiar mi respuesta</button>
+        </div>
+      </div>
+      <p class="rsvp-thanks">Vosotros ponéis las ganas, y nosotros ponemos la excusa.</p>
+    </div>
+  </section>
+</main>
+<footer><p data-b="pareja"></p><a class="btn small" data-cal="google">Añadir a Google Calendar</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="shared/config.js"></script>
+<script src="shared/icons.js"></script>
+<script src="shared/wedding.js"></script>
+<script src="sobre.js"></script>
+<script>
+/* Cuenta atrás con solapas: sigue a los números que escribe wedding.js */
+document.querySelectorAll(".countdown [data-cd]").forEach((src) => {
+  const flip = document.createElement("span");
+  flip.className = "flip"; flip.setAttribute("aria-hidden", "true");
+  flip.innerHTML = '<i></i><b class="f-top"><span></span></b><b class="f-bot"><span></span></b><b class="f-leaf-top"><span></span></b><b class="f-leaf-bot"><span></span></b>';
+  src.after(flip);
+  const [sizer, top, bot, leafTop, leafBot] = [...flip.children].map((e) => e.firstElementChild || e);
+  let cur = src.textContent;
+  [sizer, top, bot, leafTop, leafBot].forEach((e) => (e.textContent = cur));
+  leafBot.parentNode.addEventListener("animationend", () => { bot.textContent = leafTop.textContent = cur; flip.classList.remove("go"); });
+  new MutationObserver(() => {
+    const next = src.textContent;
+    if (next === cur) return;
+    bot.textContent = leafTop.textContent = cur;
+    cur = next;
+    sizer.textContent = top.textContent = leafBot.textContent = next;
+    flip.classList.remove("go"); void flip.offsetWidth; flip.classList.add("go");
+  }).observe(src, { childList: true, characterData: true, subtree: true });
+});
+
+/* Hilo del programa: se dibuja con el scroll, de parada en parada, con una lucecita en la punta */
+(function () {
+  const list = document.querySelector(".program");
+  if (!list) return;
+  const items = [...list.querySelectorAll(".tl-item")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "flow"); svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = '<defs><linearGradient id="flowInk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="100"><stop offset="0" stop-color="#56684B"/><stop offset=".62" stop-color="#56684B"/><stop offset=".72" stop-color="#F8F5EB"/><stop offset="1" stop-color="#F7E7A7"/></linearGradient></defs><path class="track"/><path class="ink" pathLength="1"/>';
+  list.append(svg);
+  const dot = document.createElement("div"); dot.className = "flow-dot"; list.append(dot);
+  const [track, ink] = svg.querySelectorAll("path");
+  const grad = svg.querySelector("linearGradient");
+  let samples = [], total = 0, tops = [];
+
+  function build() {
+    const W = list.clientWidth, H = list.clientHeight;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    grad.setAttribute("y2", H);
+    const seg = (x0, y0, x1, y1) => { const k = (y1 - y0) * 0.55; return `M${x0} ${y0}C${x0} ${y0 + k} ${x1} ${y1 - k} ${x1} ${y1}`; };
+    let d = "", prev = { x: W / 2, y: -Math.min(90, W * 0.2) };
+    tops = [];
+    items.forEach((li) => {
+      const x = li.offsetLeft + li.offsetWidth / 2;
+      d += seg(prev.x, prev.y, x, li.offsetTop - 12);
+      tops.push(li.offsetTop);
+      prev = { x, y: li.offsetTop + li.offsetHeight + 14 };
+    });
+    track.setAttribute("d", d); ink.setAttribute("d", d);
+    total = ink.getTotalLength();
+    samples = [];
+    for (let i = 0; i <= 500; i++) { const l = (total * i) / 500; samples.push([l, ink.getPointAtLength(l).y]); }
+    update();
+  }
+
+  function update() {
+    if (!total) return;
+    if (reduced) { ink.style.strokeDashoffset = 0; items.forEach((li) => li.classList.add("arrived")); return; }
+    const y = innerHeight * 0.68 - list.getBoundingClientRect().top;
+    let len = 0;
+    for (const [l, sy] of samples) { if (sy <= y) len = l; else break; }
+    ink.style.strokeDashoffset = 1 - len / total;
+    const p = ink.getPointAtLength(len);
+    dot.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    dot.style.opacity = len > 0 && len < total ? 1 : 0;
+    items.forEach((li, i) => { if (y >= tops[i] - 4) li.classList.add("arrived"); });
+  }
+
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+  addEventListener("resize", build);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  addEventListener("load", build);
+  build();
+})();
+/* Voladores al confirmar la asistencia */
+(function () {
+  const form = document.querySelector("[data-rsvp]"), done = document.querySelector("[data-rsvp-done]");
+  if (!form || !done) return;
+  let justSent = false;
+  form.addEventListener("submit", () => { justSent = true; });
+  new MutationObserver(() => {
+    if (done.hidden || !justSent) return;
+    justSent = false;
+    if (form.elements.asistencia.value === "si" && !matchMedia("(prefers-reduced-motion: reduce)").matches) voladores();
+  }).observe(done, { attributes: true, attributeFilter: ["hidden"] });
+
+  function voladores() {
+    const cv = document.createElement("canvas");
+    cv.setAttribute("aria-hidden", "true");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90";
+    document.body.append(cv);
+    const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr); ctx.lineCap = "round";
+    const colors = ["#E9B44C", "#D9843B", "#C9573F", "#56684B", "#F7E7A7", "#2F3A2B"];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const rockets = [], sparks = [];
+    const N = 9;
+    // La mujer que tira los voladores: asoma por abajo, los lanza desde la mano y se va
+    const lady = document.createElement("div");
+    lady.setAttribute("aria-hidden", "true");
+    lady.style.cssText = "position:fixed;left:max(10px,8vw);bottom:0;width:clamp(120px,32vw,170px);z-index:91;pointer-events:none;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%";
+    lady.innerHTML = `<svg viewBox="0 0 120 200" style="display:block;width:100%;overflow:visible" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><g id="vl">
+      <path d="M50 150v36m-7 2h9M70 150v36m-2 2h9"/>
+      <path d="M52 56h16l21 94H31z" fill="#F7E7A7"/>
+      <path d="M40 150c6 5 12-4 18 0s12-4 18 0 8-3 13 0" />
+      <path d="M53 64c-16 12-18 26-6 38"/>
+      <path d="M67 62c14-8 20-22 22-40"/>
+      <path d="M88 30 96 -8" stroke="#8a6a3a"/>
+      <path d="M92 -8l4-12 5 11z" fill="#C9573F"/>
+      <circle cx="60" cy="38" r="14" fill="#F8F5EB"/>
+      <path d="M46 39c-3-17 30-20 28-1-6-8-20-9-28 1z" fill="#2F3A2B"/>
+      <circle cx="71" cy="22" r="7" fill="#2F3A2B"/>
+      <path d="M53 40c2 2 4 2 6 0m5 0c2 2 4 2 6 0M56 46c3 3 7 3 10 0" stroke-width="1.8"/>
+    </g></defs><use href="#vl" stroke="#F8F5EB" stroke-width="9"/><use href="#vl" stroke="#2F3A2B" stroke-width="2.6"/></svg>`;
+    document.body.append(lady);
+    requestAnimationFrame(() => { lady.style.transform = "translateY(0)"; });
+    const lr = lady.getBoundingClientRect(), u = lr.width / 120;
+    const hand = { x: lr.left + 96 * u, y: H - lr.height + (-14) * u };   // punta del volador, con ella ya arriba
+    for (let i = 0; i < N; i++) {
+      const top = H * rnd(0.12, 0.4), vy = -rnd(0.0125, 0.0155) * H - 4;
+      const frames = Math.max(12, (hand.y - top) / (Math.abs(vy) - 1.5));
+      rockets.push({ t0: 650 + i * 420 + rnd(0, 150), x: hand.x, y: hand.y, vx: (W * rnd(0.12, 0.88) - hand.x) / frames, vy, top, color: colors[i % colors.length], trail: [], done: false, fired: false });
+    }
+    const burst = (r) => {
+      const n = 70, big = rnd(3.2, 5.2);
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 2 + rnd(-0.05, 0.05), sp = big * rnd(0.55, 1);
+        sparks.push({ x: r.x, y: r.y, px: r.x, py: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, decay: rnd(0.008, 0.014), color: Math.random() < 0.2 ? "#F7E7A7" : r.color });
+      }
+    };
+    const start = performance.now(); let last = start;
+    (function frame(now) {
+      const k = Math.min(2.5, (now - last) / 16.67); last = now;
+      const t = now - start;
+      ctx.clearRect(0, 0, W, H);
+      rockets.forEach((r) => {
+        if (r.done || t < r.t0) return;
+        if (!r.fired) { r.fired = true; if (lady.animate) lady.animate([{ transform: "translateY(0) rotate(0)" }, { transform: "translateY(3px) rotate(-4deg)" }, { transform: "translateY(0) rotate(0)" }], { duration: 300, easing: "ease-out" }); }
+        r.trail.push([r.x, r.y]); if (r.trail.length > 12) r.trail.shift();
+        r.x += r.vx * k; r.y += r.vy * k; r.vy += 0.09 * k;
+        ctx.strokeStyle = r.color; ctx.lineWidth = 2;
+        ctx.beginPath(); r.trail.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.lineTo(r.x, r.y);
+        ctx.globalAlpha = 0.8; ctx.stroke(); ctx.globalAlpha = 1;
+        if (r.y <= r.top || r.vy >= -1) { r.done = true; burst(r); }
+      });
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const p = sparks[i];
+        p.px = p.x; p.py = p.y;
+        p.vx *= Math.pow(0.975, k); p.vy = p.vy * Math.pow(0.975, k) + 0.045 * k;
+        p.x += p.vx * k; p.y += p.vy * k; p.life -= p.decay * k;
+        if (p.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.min(1, p.life * 1.6); ctx.strokeStyle = p.color; ctx.lineWidth = 2.8;
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      if (rockets.every((r) => r.fired) && !lady.dataset.out) { lady.dataset.out = 1; setTimeout(() => { lady.style.transform = "translateY(105%)"; setTimeout(() => lady.remove(), 700); }, 900); }
+      if (rockets.some((r) => !r.done) || sparks.length) requestAnimationFrame(frame); else cv.remove();
+    })(start);
+  }
+})();
+</script>
+</body>
+</html>
