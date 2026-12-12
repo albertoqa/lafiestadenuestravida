@@ -42,7 +42,11 @@ html.is-locked, html.is-locked body { overflow: hidden; height: 100%; }
 .s-seal:focus-visible { outline: 2px solid #F3ECCB; outline-offset: -8%; }
 
 /* Nombre escrito a mano sobre el papel */
-.s-text { inset: auto 0 auto 0; top: calc(64.71% + var(--sw) * .26); text-align: center; pointer-events: none; }
-.s-name { margin: 0; font: 400 clamp(3rem, 12vw, 4.6rem)/1.1 "Ms Madi", cursive; color: #2C4A2A; -webkit-text-stroke: .6px #2C4A2A; mix-blend-mode: multiply; }
+/* El texto se centra en la pantalla, no en el sobre (que mide 210vw en vertical): así los nombres largos caben */
+.s-text { inset: auto auto auto 50%; width: min(100vw - 2.5rem, 36rem); translate: -50% 0; top: calc(64.71% + var(--sw) * .26); text-align: center; pointer-events: none; }
+.s-text p { text-wrap: balance; overflow-wrap: anywhere; }
+.s-name { margin: 0; font: 400 clamp(3rem, 12vw, 4.6rem)/1.05 "Ms Madi", cursive; color: #2C4A2A; -webkit-text-stroke: .6px #2C4A2A; mix-blend-mode: multiply; }
+.s-name.is-long { font-size: clamp(2.3rem, 9vw, 3.6rem); }
+.s-name.is-very-long { font-size: clamp(1.9rem, 7.4vw, 3rem); }
 .s-count { margin: .2rem 0 0; font: italic 500 clamp(1.3rem, 4.8vw, 1.6rem)/1.4 "EB Garamond", Georgia, serif; color: #2C4A2A; mix-blend-mode: multiply; }
-.s-hint { margin: 1rem 0 0; font: 500 clamp(1.1rem, 4vw, 1.25rem)/1.4 "EB Garamond", Georgia, serif; letter-spacing: .03em; color: #2C4A2A; opacity: .85; }
+.s-hint { margin: 1rem 0 0; font: 500 clamp(1.1rem, 4vw, 1.25rem)/1.4 "EB Garamond", Georgia, serif; letter-spacing: .03em; color: #1F3520; }

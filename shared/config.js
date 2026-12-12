@@ -30,7 +30,9 @@ window.BODA = {
   confirmarAntesDe: "15 de marzo",
   maxPersonas: 6,
 
-  // Opcional: URL de Formspree, Google Apps Script, etc. para recibir las respuestas.
-  // Si se deja vacío, la respuesta solo se guarda en el navegador del invitado.
-  rsvpEndpoint: "",
+  // URL de la aplicación web de Google Apps Script que guarda las respuestas en la hoja
+  // (instrucciones en ../rsvp-google-sheets.gs, fuera de la carpeta publicada).
+  // Mientras esté vacía, el formulario no da nada por enviado y muestra rsvpSinEnvio.
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyM_Mfy6pmC_rwbriKVBVHt1VU9khJamdwQT2NP8IuLamr_Q0J-OD5nP1h6P1RJX_DbSQ/exec",
+  rsvpSinEnvio: "Todavía no podemos recibir confirmaciones por aquí. Escríbenos directamente para decirnos si vienes.",
 };

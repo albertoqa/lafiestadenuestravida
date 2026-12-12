@@ -30,13 +30,14 @@
   }
 
   const name = guest ? esc(guest) : `${esc(C.pareja[0])} y ${esc(C.pareja[1])}`;
+  const nameLen = guest ? guest.length : 0;
   const count = guest && guestN > 0 ? `${guestN} ${guestN === 1 ? "persona" : "personas"}` : "";
 
   root.innerHTML = `
     <div class="s-env">
       <div class="s-body"></div>
       <div class="s-inside"></div>
-      <div class="s-text"><p class="s-name">${name}</p>${count ? `<p class="s-count">${count}</p>` : ""}<p class="s-hint">Pulsa el sello para abrir</p></div>
+      <div class="s-text"><p class="s-name${nameLen > 34 ? " is-very-long" : nameLen > 20 ? " is-long" : ""}">${name}</p>${count ? `<p class="s-count">${count}</p>` : ""}<p class="s-hint">Pulsa el sello para abrir</p></div>
       <div class="s-flap">
         <div class="s-flap-out">
           <div class="s-flap-img"></div><div class="s-shade"></div>
@@ -69,7 +70,8 @@
   const showText = () => intro.to(P.text, { opacity: 1, duration: 0.6, ease: "power1.out" });
   const fontsReady = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('1em "Ms Madi"'), document.fonts.load('1em "EB Garamond"')]) : Promise.resolve();
   Promise.race([fontsReady, new Promise((r) => setTimeout(r, 1500))]).then(showText, showText);
-  const pulse = gsap.to(P.hint, { opacity: 0.35, duration: 1.5, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
+  // El que late es el sello, no la instrucción: el texto se queda siempre legible
+  const pulse = reduced ? gsap.timeline() : gsap.to(q(".s-seal img"), { scale: 1.045, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: -1, delay: 2 });
 
   let opened = false;
   root.addEventListener("click", () => {

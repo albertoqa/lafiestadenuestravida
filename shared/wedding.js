@@ -198,23 +198,37 @@
         alergias: fd.get("alergias") || "",
         enviado: new Date().toISOString(),
       };
+      // Sin dirección de envío no hay confirmación: nunca se enseña un "hecho" que no ha llegado a nadie
+      if (!C.rsvpEndpoint) {
+        err.textContent = C.rsvpSinEnvio || "Todavía no podemos recibir confirmaciones por aquí. Escríbenos directamente para decirnos si vienes.";
+        err.hidden = false;
+        return;
+      }
+      // Un identificador por invitado, para que cambiar la respuesta actualice su fila en vez de duplicarla
+      let id = "";
+      try { id = (JSON.parse(localStorage.getItem(KEY) || "null") || {}).id || ""; } catch { /* sin almacenamiento */ }
+      data.id = id || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
       submit.disabled = true;
       const label = submit.textContent;
       submit.textContent = "Enviando…";
       try {
-        if (C.rsvpEndpoint) {
-          const body = new FormData();
-          body.append("asistencia", data.asistencia);
-          body.append("personas", data.asistencia === "si" ? data.nombres.length : 0);
-          body.append("nombres", data.nombres.join(", "));
-          body.append("telefono", data.telefono);
-          body.append("dieta", data.dieta.join(", "));
-          body.append("alergias", data.alergias);
-          await fetch(C.rsvpEndpoint, { method: "POST", body, mode: "no-cors" });
-        }
-        localStorage.setItem(KEY, JSON.stringify(data));
+        // Petición simple (sin cabeceras propias) para que Apps Script responda sin preflight y con CORS
+        const body = new URLSearchParams({
+          id: data.id,
+          asistencia: data.asistencia,
+          personas: data.asistencia === "si" ? data.nombres.length : 0,
+          nombres: data.nombres.join(", "),
+          dieta: data.dieta.join(", "),
+          alergias: data.alergias,
+          enviado: data.enviado,
+        });
+        const res = await fetch(C.rsvpEndpoint, { method: "POST", body });
+        const out = await res.json().catch(() => null);
+        if (!res.ok || !out || out.ok !== true) throw new Error("respuesta no válida");
+        try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* se envió igualmente */ }
         showDone(data);
       } catch {
+        err.textContent = "No se ha podido enviar. Comprueba la conexión y vuelve a intentarlo; lo que has escrito sigue aquí.";
         err.hidden = false;
       } finally {
         submit.disabled = false;
